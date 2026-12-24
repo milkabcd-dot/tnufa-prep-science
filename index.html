@@ -167,7 +167,7 @@ if(ans)return;ans=true;const q=Q[idx],k=key(q.d);st[k][1]++;
 const bs=document.querySelectorAll(".opt");bs.forEach(x=>x.disabled=true);
 const fb=document.getElementById("fb");
 if(i===q.a){b.classList.add("ok");scr+=10;st[k][0]++;document.getElementById("scr").innerText="ציון נוכחי: "+scr;fb.className="fb show ok";fb.innerHTML="<strong>✔️ תשובה נכונה! (+10 נקודות)</strong><br>"+q.e}
-else{b.classList.add("no");bs[q.a].classList.add("ok");fb.className="fb show no";fb.innerHTML="<strong>❌ לא מדויק.</strong><br>"+q.e}
+else{b.classList.add("no");bs[q.a].classList.add("ok");fb.className="fb show no";fb.innerHTML="<strong>❌ לא מדויק.</strong><br><strong>התשובה הנכונה היא:</strong> "+q.o[q.a]+"<br><strong>הסבר:</strong> "+q.e.replace(/^[^!]{1,15}!\s*/,"")}
 const nb=document.getElementById("nxt");nb.innerText=idx===Q.length-1?"לצפייה בציון ובמקורות 🏁":"לשאלה הבאה ⬅️";nb.style.display="inline-block";
 }
 function nextQ(){idx++;if(idx<Q.length)render();else finish()}
