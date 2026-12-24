@@ -54,6 +54,32 @@ th { background: #e0f2fe; color: #0369a1; }
 .item { background: #f8fafc; border: 1px solid #e2e8f0; padding: 12px; border-radius: 10px; }
 .src { margin-top: 24px; padding: 18px; background: #f1f5f9; border-radius: 12px; text-align: right; font-size: 0.9rem; line-height: 1.6; }
 footer { color: #ffffff; text-align: center; padding: 10px; font-weight: 700; }
+td { unicode-bidi: plaintext; }
+.vbox { overflow-x: auto; }
+.btrk { display: flex; }
+.bfil { flex-shrink: 0; white-space: nowrap; }
+.bval { align-self: center; padding: 0 6px; font-size: 0.85rem; font-weight: 700; }
+.phl { gap: 6px; text-align: center; }
+@media (max-width: 600px) {
+  body { padding: 10px 6px; }
+  header { padding: 18px 12px; }
+  header h1 { font-size: 1.35rem; }
+  header p { font-size: 0.9rem; }
+  .bar { padding: 10px 12px; font-size: 0.9rem; }
+  .body { padding: 14px 10px; }
+  .sum { padding: 20px 12px; }
+  .stim { padding: 10px 8px; }
+  .vbox { padding: 10px 4px; }
+  table { font-size: 0.78rem; }
+  th, td { padding: 6px 1px; overflow-wrap: break-word; line-height: 1.35; }
+  .brow { flex-direction: column; align-items: stretch; gap: 3px; }
+  .blbl { width: auto; font-size: 0.82rem; }
+  .btrk { flex: none; }
+  .phl { font-size: 0.75rem; }
+  .qtxt { font-size: 1.05rem; }
+  .opt { padding: 12px; font-size: 0.95rem; }
+  .nav .btn { width: 100%; }
+}
 </style>
 </head>
 <body>
@@ -109,7 +135,7 @@ function buildVis(q){
 let h=q.t;
 if(q.v){
 h+='<div class="vbox"><div class="ctitle">'+q.vt+'</div>';
-q.v.forEach(r=>{h+='<div class="brow"><span class="blbl">'+r[0]+'</span><div class="btrk"><div class="bfil" style="width:'+r[1]+'%;background:'+r[2]+'">'+r[3]+'</div></div></div>'});
+q.v.forEach(r=>{h+='<div class="brow"><span class="blbl">'+r[0]+'</span><div class="btrk"><div class="bfil" style="width:'+r[1]+'%;background:'+r[2]+'">'+(r[1]<20?'':r[3])+'</div>'+(r[1]<20?'<span class="bval">'+r[3]+'</span>':'')+'</div></div>'});
 h+='</div>';
 }
 if(q.tb){
