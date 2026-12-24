@@ -1,345 +1,159 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>חידון הכנה למבחן תנופה – מדע וטכנולוגיה כיתה ט'</title>
-    <style>
-        :root {
-            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #0f766e 100%);
-            --card-bg: #ffffff;
-            --text-main: #1e293b;
-            --text-muted: #475569;
-            --bio-color: #16a34a;
-            --chem-color: #9333ea;
-            --phys-color: #ea580c;
-            --correct-bg: #dcfce7;
-            --correct-border: #16a34a;
-            --wrong-bg: #fee2e2;
-            --wrong-border: #dc2626;
-        }
-        * {
-            box-sizing: border-box;
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-        }
-        body {
-            margin: 0;
-            padding: 20px 15px;
-            background: var(--bg-gradient);
-            color: var(--text-main);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-        .app-container {
-            max-width: 860px;
-            width: 100%;
-            background: var(--card-bg);
-            border-radius: 20px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
-            overflow: hidden;
-            margin-bottom: 20px;
-        }
-        header {
-            background: linear-gradient(90deg, #0284c7, #0d9488, #16a34a);
-            color: white;
-            padding: 28px 24px;
-            text-align: center;
-        }
-        header h1 {
-            margin: 0 0 8px 0;
-            font-size: 2rem;
-        }
-        header p {
-            margin: 0;
-            font-size: 1.05rem;
-            opacity: 0.95;
-        }
-        .status-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: #f1f5f9;
-            padding: 12px 24px;
-            border-bottom: 1px solid #e2e8f0;
-            font-weight: 600;
-            font-size: 0.95rem;
-        }
-        .progress-track {
-            width: 100%;
-            height: 8px;
-            background: #cbd5e1;
-        }
-        .progress-fill {
-            height: 100%;
-            width: 10%;
-            background: linear-gradient(90deg, #f59e0b, #ef4444);
-            transition: width 0.4s ease;
-        }
-        .quiz-body {
-            padding: 28px 24px;
-        }
-        .tags-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 16px;
-        }
-        .tag {
-            padding: 5px 12px;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            font-weight: 700;
-            color: white;
-        }
-        .tag.bio { background-color: var(--bio-color); }
-        .tag.chem { background-color: var(--chem-color); }
-        .tag.phys { background-color: var(--phys-color); }
-        .tag.skill { background-color: #334155; }
-        .stimulus-card {
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-right: 5px solid #0284c7;
-            border-radius: 12px;
-            padding: 18px;
-            margin-bottom: 20px;
-            line-height: 1.65;
-        }
-        .visual-box {
-            margin: 16px auto 4px auto;
-            background: #ffffff;
-            padding: 16px;
-            border-radius: 10px;
-            border: 1px solid #cbd5e1;
-        }
-        .chart-title {
-            text-align: center;
-            font-weight: 700;
-            margin-bottom: 14px;
-            color: #0f172a;
-            font-size: 1rem;
-        }
-        .bar-row {
-            display: flex;
-            align-items: center;
-            margin-bottom: 10px;
-            gap: 10px;
-        }
-        .bar-label {
-            width: 140px;
-            font-weight: 600;
-            font-size: 0.9rem;
-            text-align: right;
-            flex-shrink: 0;
-        }
-        .bar-track {
-            flex-grow: 1;
-            background: #e2e8f0;
-            height: 24px;
-            border-radius: 6px;
-            overflow: hidden;
-        }
-        .bar-fill {
-            height: 100%;
-            display: flex;
-            align-items: center;
-            padding-right: 8px;
-            color: white;
-            font-size: 0.85rem;
-            font-weight: 700;
-            border-radius: 6px;
-        }
-        .ph-scale {
-            height: 24px;
-            border-radius: 8px;
-            background: linear-gradient(to left, #ef4444 0%, #facc15 35%, #22c55e 50%, #3b82f6 75%, #7e22ce 100%);
-            margin: 10px 0;
-        }
-        .ph-labels {
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.85rem;
-            font-weight: 700;
-        }
-        table.sci-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 12px 0;
-            font-size: 0.95rem;
-            background: white;
-        }
-        table.sci-table th, table.sci-table td {
-            border: 1px solid #cbd5e1;
-            padding: 9px 12px;
-            text-align: center;
-        }
-        table.sci-table th {
-            background: #e0f2fe;
-            color: #0369a1;
-            font-weight: 700;
-        }
-        .question-title {
-            font-size: 1.2rem;
-            font-weight: 700;
-            margin-bottom: 16px;
-            color: #0f172a;
-            line-height: 1.5;
-        }
-        .options-list {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-        .option-btn {
-            background: #ffffff;
-            border: 2px solid #cbd5e1;
-            border-radius: 12px;
-            padding: 14px 18px;
-            text-align: right;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            color: var(--text-main);
-            line-height: 1.45;
-        }
-        .option-btn:hover:not(:disabled) {
-            border-color: #0284c7;
-            background: #f0f9ff;
-            transform: translateX(-3px);
-        }
-        .option-btn.correct {
-            background: var(--correct-bg);
-            border-color: var(--correct-border);
-            color: #14532d;
-            font-weight: 700;
-        }
-        .option-btn.wrong {
-            background: var(--wrong-bg);
-            border-color: var(--wrong-border);
-            color: #7f1d1d;
-        }
-        .feedback-panel {
-            margin-top: 20px;
-            padding: 16px 20px;
-            border-radius: 12px;
-            display: none;
-            line-height: 1.6;
-        }
-        .feedback-panel.show { display: block; }
-        .feedback-panel.ok {
-            background: #dcfce7;
-            border: 1px solid #86efac;
-            color: #14532d;
-        }
-        .feedback-panel.err {
-            background: #fee2e2;
-            border: 1px solid #fca5a5;
-            color: #7f1d1d;
-        }
-        .nav-row {
-            margin-top: 22px;
-            display: flex;
-            justify-content: flex-end;
-        }
-        .btn-primary {
-            background: linear-gradient(90deg, #0284c7, #0d9488);
-            color: white;
-            border: none;
-            padding: 13px 28px;
-            font-size: 1.05rem;
-            font-weight: 700;
-            border-radius: 10px;
-            cursor: pointer;
-            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
-        }
-        #next-btn { display: none; }
-        .summary-screen {
-            display: none;
-            padding: 32px 24px;
-            text-align: center;
-        }
-        .score-badge {
-            width: 140px;
-            height: 140px;
-            border-radius: 50%;
-            background: conic-gradient(#16a34a var(--deg, 0deg), #e2e8f0 0deg);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 20px auto;
-        }
-        .score-inner {
-            width: 114px;
-            height: 114px;
-            border-radius: 50%;
-            background: white;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-        }
-        .score-number {
-            font-size: 2.2rem;
-            font-weight: 800;
-            color: #0f172a;
-            line-height: 1;
-        }
-        .score-label {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            margin-top: 4px;
-        }
-        .breakdown-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 12px;
-            margin: 24px 0;
-            text-align: right;
-        }
-        .breakdown-item {
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            padding: 14px;
-            border-radius: 10px;
-        }
-        .sources-box {
-            margin-top: 30px;
-            padding: 20px;
-            background: #f1f5f9;
-            border-radius: 12px;
-            text-align: right;
-            font-size: 0.9rem;
-            line-height: 1.6;
-        }
-        .sources-box h3 {
-            margin-top: 0;
-            color: #0f172a;
-            font-size: 1.05rem;
-        }
-        .sources-box ul {
-            margin: 8px 0 0 0;
-            padding-right: 20px;
-        }
-        .sources-box a {
-            color: #0284c7;
-            text-decoration: none;
-        }
-        footer {
-            color: #ffffff;
-            text-align: center;
-            padding: 12px;
-            font-size: 1rem;
-            font-weight: 700;
-            text-shadow: 0 1px 3px rgba(0,0,0,0.4);
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>חידון הכנה למבחן תנופה – מדע וטכנולוגיה כיתה ט'</title>
+<style>
+* { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+body { margin: 0; padding: 20px 15px; background: linear-gradient(135deg, #0f172a, #1e3a8a, #0f766e); color: #1e293b; min-height: 100vh; display: flex; flex-direction: column; align-items: center; }
+.app { max-width: 850px; width: 100%; background: #ffffff; border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.25); overflow: hidden; margin-bottom: 16px; }
+header { background: linear-gradient(90deg, #0284c7, #0d9488, #16a34a); color: #ffffff; padding: 24px; text-align: center; }
+header h1 { margin: 0 0 6px 0; font-size: 1.9rem; }
+header p { margin: 0; opacity: 0.95; }
+.bar { display: flex; justify-content: space-between; background: #f1f5f9; padding: 12px 24px; border-bottom: 1px solid #e2e8f0; font-weight: 700; }
+.track { width: 100%; height: 8px; background: #cbd5e1; }
+.fill { height: 100%; width: 10%; background: linear-gradient(90deg, #f59e0b, #ef4444); transition: width 0.3s; }
+.body { padding: 24px; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.tag { padding: 5px 12px; border-radius: 20px; font-size: 0.85rem; font-weight: 700; color: #ffffff; }
+.bio { background: #16a34a; }
+.chem { background: #9333ea; }
+.phys { background: #ea580c; }
+.skill { background: #334155; }
+.stim { background: #f8fafc; border: 1px solid #e2e8f0; border-right: 5px solid #0284c7; border-radius: 12px; padding: 16px; margin-bottom: 18px; line-height: 1.6; }
+.vbox { margin: 14px 0 4px 0; background: #ffffff; padding: 14px; border-radius: 10px; border: 1px solid #cbd5e1; }
+.ctitle { text-align: center; font-weight: 700; margin-bottom: 12px; color: #0f172a; }
+.brow { display: flex; align-items: center; margin-bottom: 8px; gap: 10px; }
+.blbl { width: 135px; font-weight: 600; font-size: 0.9rem; text-align: right; flex-shrink: 0; }
+.btrk { flex-grow: 1; background: #e2e8f0; height: 22px; border-radius: 6px; overflow: hidden; }
+.bfil { height: 100%; display: flex; align-items: center; padding-right: 8px; color: #ffffff; font-size: 0.85rem; font-weight: 700; border-radius: 6px; }
+.ph { height: 22px; border-radius: 8px; background: linear-gradient(to left, #ef4444, #facc15 35%, #22c55e 50%, #3b82f6 75%, #7e22ce); margin: 8px 0; }
+.phl { display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 700; }
+table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.95rem; background: #ffffff; }
+th, td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: center; }
+th { background: #e0f2fe; color: #0369a1; }
+.qtxt { font-size: 1.15rem; font-weight: 700; margin-bottom: 14px; color: #0f172a; }
+.opts { display: flex; flex-direction: column; gap: 10px; }
+.opt { background: #ffffff; border: 2px solid #cbd5e1; border-radius: 12px; padding: 13px 16px; text-align: right; font-size: 1rem; cursor: pointer; color: #1e293b; }
+.opt:hover:not(:disabled) { border-color: #0284c7; background: #f0f9ff; }
+.opt.ok { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 700; }
+.opt.no { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+.fb { margin-top: 18px; padding: 15px 18px; border-radius: 12px; display: none; line-height: 1.55; }
+.fb.show { display: block; }
+.fb.ok { background: #dcfce7; border: 1px solid #86efac; color: #14532d; }
+.fb.no { background: #fee2e2; border: 1px solid #fca5a5; color: #7f1d1d; }
+.nav { margin-top: 20px; display: flex; justify-content: flex-end; }
+.btn { background: linear-gradient(90deg, #0284c7, #0d9488); color: #ffffff; border: none; padding: 12px 26px; font-size: 1.05rem; font-weight: 700; border-radius: 10px; cursor: pointer; }
+#nxt { display: none; }
+.sum { display: none; padding: 28px 24px; text-align: center; }
+.ring { width: 135px; height: 135px; border-radius: 50%; background: conic-gradient(#16a34a var(--deg, 0deg), #e2e8f0 0deg); display: flex; align-items: center; justify-content: center; margin: 18px auto; }
+.inner { width: 110px; height: 110px; border-radius: 50%; background: #ffffff; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.num { font-size: 2.1rem; font-weight: 800; color: #0f172a; line-height: 1; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 20px 0; text-align: right; }
+.item { background: #f8fafc; border: 1px solid #e2e8f0; padding: 12px; border-radius: 10px; }
+.src { margin-top: 24px; padding: 18px; background: #f1f5f9; border-radius: 12px; text-align: right; font-size: 0.9rem; line-height: 1.6; }
+footer { color: #ffffff; text-align: center; padding: 10px; font-weight: 700; }
+</style>
 </head>
 <body>
-
-<div class="app-container">
-    <header>
-        <h1>🔬 חידון הכנה למבחן תנופה</h1>
-        <p>מדע וטכנולוגיה – כיתה ט' | תרגול אוריינות מדעית, חקר וניתוח נתונים</p>
-    </header>
-
+<div class="app">
+<header>
+<h1>🔬 חידון הכנה למבחן תנופה</h1>
+<p>מדע וטכנולוגיה – כיתה ט' | תרגול אוריינות מדעית, חקר וניתוח נתונים</p>
+</header>
+<div class="bar" id="bar"><span id="cnt">שאלה 1 מתוך 10</span><span id="scr">ציון נוכחי: 0</span></div>
+<div class="track"><div class="fill" id="fil"></div></div>
+<div class="body" id="qbody">
+<div class="tags"><span class="tag" id="dtag"></span><span class="tag skill" id="stag"></span></div>
+<div class="stim" id="stim"></div>
+<div class="qtxt" id="qtxt"></div>
+<div class="opts" id="opts"></div>
+<div class="fb" id="fb"></div>
+<div class="nav"><button class="btn" id="nxt" onclick="nextQ()">לשאלה הבאה ⬅️</button></div>
+</div>
+<div class="sum" id="sum">
+<h2>כל הכבוד! סיימתם את חידון ההכנה למבחן תנופה 🎉</h2>
+<div class="ring" id="ring"><div class="inner"><span class="num" id="fnum">0</span><span style="font-size:.85rem;color:#475569">מתוך 100</span></div></div>
+<p id="fmsg" style="font-size:1.1rem;font-weight:600"></p>
+<div class="grid" id="bd"></div>
+<button class="btn" onclick="resetQ()">התחלת החידון מחדש 🔄</button>
+<div class="src">
+<h3 style="margin-top:0">📚 מקורות מדעיים וחינוכיים עליהם מבוסס החידון:</h3>
+<ul style="margin:8px 0 0;padding-right:20px">
+<li><strong>ראמ"ה – הרשות הארצית למדידה והערכה בחינוך:</strong> מפרט מבחן תנופה במדע וטכנולוגיה לכיתה ט' (40% מדעי החיים, 35% כימיה, 25% פיזיקה; ומיומנויות האוריינות המדעית).</li>
+<li><strong>משרד החינוך – המזכירות הפדגוגית:</strong> תוכנית הלימודים במדע וטכנולוגיה לחטיבת הביניים.</li>
+<li><strong>נתוני אטמוספירה ואקלים (שאלה 10):</strong> מדידות ריכוז פחמן דו-חמצני (CO₂) בתחנת מאונה לואה (NOAA / Scripps) ונתוני אנומליית טמפרטורה עולמית של NASA GISS.</li>
+<li><strong>נתונים פיזיקליים וכימיים (שאלות 1–9):</strong> טבלאות חום סגולי (CRC Handbook), מסיסות מלחים במים (IUPAC), והרכב האוויר הנשאף והנשוף במערכת הנשימה האנושית.</li>
+</ul>
+</div>
+</div>
+</div>
+<footer>קרדיט: מילכה ברקו גרש</footer>
+<script>
+const Q=[
+{d:"מדעי החיים (ביולוגיה)",c:"bio",s:"פרשנות מדעית של נתונים וגרפים",t:"במעבדה לפיזיולוגיה נמדד הרכב הגזים באוויר הנשאף לריאות לעומת האוויר הנשוף מהריאות אצל אדם בריא במנוחה:",v:[["חנקן נשאף (N₂)",78.1,"#64748b","78.1%"],["חנקן נשוף (N₂)",78.1,"#475569","78.1%"],["חמצן נשאף (O₂)",20.9,"#0284c7","20.9%"],["חמצן נשוף (O₂)",16.4,"#0369a1","16.4%"],["CO₂ נשאף",6,"#f59e0b","0.04%"],["CO₂ נשוף",14,"#dc2626","4.0%"]],vt:"השוואת ריכוז גזים באוויר נשאף לעומת נשוף (%)",q:"מה ניתן להסיק מנתוני הגרף לגבי חילוף הגזים בגוף האדם?",o:["ריכוז הפחמן הדו-חמצני באוויר הנשוף גבוה פי 100 מריכוזו באוויר הנשאף, כתוצאה מתהליך הנשימה התאית.","הגוף מנצל את כל החמצן הנשאף לריאות, ולכן באוויר הנשוף אין כלל חמצן.","גז החנקן נצרך בכמויות גדולות בתאי הגוף לצורך הפקת אנרגיה זמינה.","שיעור הפחמן הדו-חמצני באוויר הנשוף גבוה משיעור החמצן באוויר הנשוף."],a:0,e:"נכון! 4.0% חלקי 0.04% שווה 100. במהלך הנשימה התאית במיטוכונדריה נצרך חמצן ונפלט פחמן דו-חמצני."},
+{d:"כימיה (חומרים)",c:"chem",s:"פרשנות מדעית של נתונים וראיות",t:"תלמידים בדקו את המסיסות המרבית של מלח בישול (NaCl) ואשלגן חנקתי (KNO₃) במים בטמפרטורות שונות (בגרם מומס ל-100 גרם מים):",tb:[["טמפרטורה","0°C","20°C","40°C","60°C"],["אשלגן חנקתי (KNO₃)","13 גרם","32 גרם","64 גרם","110 גרם"],["מלח בישול (NaCl)","35.7 גרם","36.0 גרם","36.6 גרם","37.3 גרם"]],q:"המיסו 60 גרם אשלגן חנקתי (KNO₃) ב-100 גרם מים ב-40°C, ולאחר מכן קיררו את התמיסה ל-20°C. מה יקרה בכלי?",o:["כל 60 הגרם יישארו מומסים במים באופן אחיד.","כ-28 גרם של אשלגן חנקתי ישקעו כגבישים בתחתית הכלי.","מלח הבישול יתחיל להתאדות מן התמיסה.","המסיסות של אשלגן חנקתי תגדל ככל שהטמפרטורה תרד."],a:1,e:"מדויק! ב-40°C המסיסות היא 64 גרם. כשמקררים ל-20°C, המים מסוגלים להמיס רק 32 גרם, ולכן ההפרש (28 גרם) מתגבש ושוקע."},
+{d:"פיזיקה (אנרגיה וחום)",c:"phys",s:"הסבר מדעי של תופעות",t:"קיבול חום סגולי מציין כמה אנרגיה (J) נדרשת כדי להעלות את הטמפרטורה של 1 גרם חומר ב-1°C:",v:[["מים נוזליים",95,"#0284c7","4.18"],["אלומיניום",25,"#64748b","0.90"],["ברזל",15,"#475569","0.45"],["נחושת",13,"#ea580c","0.38"]],vt:"חום סגולי של חומרים שונים (J/g·°C)",q:"לקחו 4 גושים בעלי מסה זהה (100 גרם) ב-25°C, וסיפקו לכל אחד 1,000 ג'אול של חום. איזה חומר יגיע לטמפרטורה הגבוהה ביותר?",o:["מים נוזליים, כי החום הסגולי שלהם הוא הגבוה ביותר.","נחושת, כי נדרשת לה כמות האנרגיה הקטנה ביותר כדי להעלות כל מעלה.","ברזל, כי צפיפותו גבוהה מזו של המים.","כל ארבעת החומרים יגיעו לאותה טמפרטורה כי קיבלו אותה כמות אנרגיה."],a:1,e:"נכון מאוד! לנחושת חום סגולי נמוך במיוחד (0.38), ולכן כל ג'אול של אנרגיה מעלה את הטמפרטורה שלה בשיעור הגדול ביותר."},
+{d:"מדעי החיים (אקולוגיה)",c:"bio",s:"תכנון, ביצוע והערכת מחקר",t:"חוקרת בדקה האם תוספת של חיידקי ריזוביום (חיידקים קושרי חנקן בשורשי קטניות) מגדילה את יבול צמחי החומוס:",tb:[["ערוגה","סוג קרקע","הוספת ריזוביום","השקיה שבועית","דישון חנקני"],["א'","חמרה","כן","20 ליטר","ללא"],["ב'","חמרה","לא","20 ליטר","ללא"],["ג'","חולית","כן","20 ליטר","ללא"],["ד'","חמרה","לא","35 ליטר","כולל דשן"]],q:"אילו שתי ערוגות יש להשוות כדי לבדוק באופן תקף את השפעת חיידקי הריזוביום בלבד?",o:["ערוגה א' וערוגה ג'","ערוגה א' וערוגה ב'","ערוגה א' וערוגה ד'","ערוגה ב' וערוגה ג'"],a:1,e:"מעולה! בערוגות א' וב' נשמר עקרון בידוד המשתנים: סוג הקרקע, כמות ההשקיה והיעדר דשן זהים, והגורם היחיד שמשתנה הוא נוכחות החיידקים."},
+{d:"כימיה (חומרים)",c:"chem",s:"התמצאות מדעית ויישום מושגים",t:"סולם ה-pH מודד את רמת החומציות או הבסיסיות של תמיסות מימיות:",ph:1,q:"תלמיד ערבב כמות שווה של מיץ לימון (pH = 2) ושל תמיסת סודה לשתייה בסיסית (pH = 9). איזה תהליך כימי מתרחש ומה יקרה ל-pH של מיץ הלימון?",o:["תגובת סתירה; ערך ה-pH של התמיסה יעלה ויתקרב ל-7.","תגובת בעירה; ערך ה-pH ירד מתחת ל-1.","הפרדת תערובת; ערך ה-pH יישאר בדיוק 2.","אלקטרוליזה; החומצה תהפוך למתכת מוצקה."],a:0,e:"נכון! ערבוב של חומצה ובסיס גורם לתגובת סתירה, שבה החומציות פוחתת ולכן ערך ה-pH עולה לכיוון 7."},
+{d:"פיזיקה (כוחות ותנועה)",c:"phys",s:"פרשנות מדעית של נתונים וגרפים",t:"חוקרים בחנו את מרחק העצירה של מכונית בכביש יבש במהירויות שונות (מרחק עצירה = מרחק תגובה + מרחק בלימה):",tb:[["מהירות נסיעה","מרחק תגובה","מרחק בלימה","מרחק עצירה כולל"],["50 קמ\"ש","10 מטר","14 מטר","24 מטר"],["80 קמ\"ש","16 מטר","36 מטר","52 מטר"],["100 קמ\"ש","20 מטר","56 מטר","76 מטר"]],q:"כאשר מהירות הרכב מוכפלת פי 2 (מ-50 קמ\"ש ל-100 קמ\"ש), כיצד משתנים מרחק התגובה ומרחק הבלימה?",o:["מרחק התגובה מוכפל פי 2 (מ-10 ל-20 מ'), ואילו מרחק הבלימה גדל פי 4 (מ-14 ל-56 מ').","שני המרחקים מוכפלים בדיוק פי 2.","מרחק התגובה אינו משתנה כלל, ורק מרחק הבלימה גדל.","מרחק הבלימה קטן ככל שהמהירות עולה בגלל חיכוך הצמיגים."],a:0,e:"מדויק! זמן התגובה קבוע ולכן המרחק יחסי למהירות (פי 2), אך האנרגיה הקינטית תלויה בריבוע המהירות ולכן מרחק הבלימה גדל פי 4."},
+{d:"מדעי החיים (מערכות בגוף)",c:"bio",s:"הסבר מדעי של תופעות (הומאוסטזיס)",t:"בניסוי רפואי נמדדה רמת הגלוקוז בדם (במ\"ג/דציליטר) של שני נבדקים לאחר שתיית תמיסת סוכר מרוכזת:",tb:[["זמן לאחר השתייה","0 דק' (צום)","60 דק'","120 דק'","180 דק'"],["נבדק א'","125","245","220","195"],["נבדק ב'","90","135","95","88"]],q:"איזה הסבר ביולוגי מתאר בצורה המדויקת ביותר את ההבדל בין נבדק א' לנבדק ב'?",o:["אצל נבדק ב' מופרש ההורמון אינסולין מהלבלב, המאפשר קליטת גלוקוז לתאים ושמירה על הומאוסטזיס.","אצל נבדק א' הכליות מייצרות עודף גלוקוז בתגובה לשתיית הסוכר.","אצל נבדק ב' מערכת העיכול לא ספגה כלל את הסוכר לזרם הדם.","אצל נבדק א' רמת הגלוקוז חזרה לערך התקין מהר יותר מאשר אצל נבדק ב'."],a:0,e:"נכון! אצל אדם בריא (נבדק ב'), הפרשת אינסולין מהלבלב מזרזת קליטת גלוקוז לתאים ומחזירה את הרמה בדם לנורמה."},
+{d:"כימיה (מבנה החומר)",c:"chem",s:"התמצאות מדעית וחוק שימור המסה",t:"תלמיד הניח צמר פלדה (ברזל, Fe) על מאזניים וחימם אותו באוויר הפתוח עד שהפך לתחמוצת ברזל (Fe₂O₃):",tb:[["שלב הניסוי","מסה שנמדדה במאזניים"],["צמר פלדה לפני החימום","10.00 גרם"],["החומר שנותר לאחר החימום","14.29 גרם"]],q:"כיצד מתיישבת העלייה במסה (מ-10.00 גרם ל-14.29 גרם) עם חוק שימור המסה?",o:["אטומי חמצן מן האוויר נקשרו כימית לאטומי הברזל, ולכן מסת החמצן נוספה למסת הברזל.","חוק שימור המסה אינו חל כאשר מחממים מתכות באוויר.","החום הפך לאטומי ברזל חדשים שנוצרו יש מאין.","המאזניים התרחבו מהחום והציגו קריאה שגויה."],a:0,e:"מדויק! אטומי חמצן מהאוויר הגיבו עם הברזל, ומסת המגיבים הכוללת (ברזל + חמצן) שווה למסת התוצר."},
+{d:"פיזיקה וטכנולוגיה",c:"phys",s:"תכנון, ביצוע והערכת מחקר",t:"צוות מהנדסים בודק יעילות של 3 סוגי פאנלים סולאריים (חד-גבישי, רב-גבישי ואמורפי) להפקת חשמל על גג מבנה.",q:"איזה תנאי הכרחי כדי שהשוואת היעילות בין שלושת הפאנלים תהיה מדעית והוגנת?",o:["ששטח הפנים של שלושת הפאנלים, זווית ההטיה שלהם לשמש ועוצמת הקרינה יהיו זהים בזמן המדידה.","שהפאנל החד-גבישי ייבדק בצהריים, והפאנל הרב-גבישי ייבדק בשעות הערב.","שכל פאנל יחובר לסוללה בגודל שונה.","שהפאנל האמורפי יהיה גדול פי שניים מהאחרים כדי לפצות על יעילותו הנמוכה."],a:0,e:"נכון מאוד! כדי למדוד את יעילות הטכנולוגיה עצמה, יש להשאיר את שטח הקליטה, זווית הקרינה והטמפרטורה קבועים."},
+{d:"מדעי החיים והסביבה",c:"bio",s:"חשיבה ביקורתית ואוריינות מידע",t:"נתונים אמיתיים שנאספו על ידי NASA ו-NOAA בין השנים 1960 ל-2020:",tb:[["שנה","1960","1970","1980","2000","2020"],["ריכוז CO₂ באטמוספירה (ppm)","317","326","339","370","414"],["שינוי טמפרטורה עולמית (°C)","-0.03°","-0.05°","+0.26°","+0.40°","+1.02°"]],q:"בבלוג נטען: \"מכיוון שבין 1960 ל-1970 הטמפרטורה ירדה מעט בעוד שריכוז ה-CO₂ עלה, אין קשר בין גזי חממה להתחממות\". מהו הכשל המדעי בטענה?",o:["התמקדות בתנודה קצרת-טווח והתעלמות מהמגמה ארוכת-הטווח לאורך 60 שנה, המראה מתאם מובהק בין עליית ה-CO₂ להתחממות.","ריכוז הפחמן הדו-חמצני כלל לא עלה מאז שנת 1960.","גז CO₂ גורם לקירור האטמוספירה ואינו בולע קרינה אינפרה-אדומה.","סוכנויות NASA ו-NOAA אינן מודדות טמפרטורה באטמוספירה."],a:0,e:"כל הכבוד! בניתוח נתונים מדעיים אסור לגזור מסקנה מתנודה מקומית קצרה, אלא לבחון את המגמה הרב-שנתית הכוללת."}
+];
+let idx=0,scr=0,ans=false,st={"מדעי החיים":[0,0],"כימיה":[0,0],"פיזיקה":[0,0]};
+function key(d){return d.includes("חיים")||d.includes("סביבה")?"מדעי החיים":d.includes("כימיה")?"כימיה":"פיזיקה"}
+function buildVis(q){
+let h=q.t;
+if(q.v){
+h+='<div class="vbox"><div class="ctitle">'+q.vt+'</div>';
+q.v.forEach(r=>{h+='<div class="brow"><span class="blbl">'+r[0]+'</span><div class="btrk"><div class="bfil" style="width:'+r[1]+'%;background:'+r[2]+'">'+r[3]+'</div></div></div>'});
+h+='</div>';
+}
+if(q.tb){
+h+='<div class="vbox"><table>';
+q.tb.forEach((r,i)=>{h+='<tr>'+r.map(c=>i===0?'<th>'+c+'</th>':'<td>'+c+'</td>').join('')+'</tr>'});
+h+='</table></div>';
+}
+if(q.ph){
+h+='<div class="vbox"><div class="ctitle">סולם ה-pH ודוגמאות לתמיסות</div><div class="phl"><span>pH 0 (חומצה חזקה)</span><span>pH 7 (ניטרלי)</span><span>pH 14 (בסיס חזק)</span></div><div class="ph"></div><div class="phl"><span>מיץ לימון: pH 2</span><span>דם אנושי: pH 7.4</span><span>סבון נוזלי: pH 10</span></div></div>';
+}
+return h;
+}
+function render(){
+ans=false;const q=Q[idx];
+document.getElementById("cnt").innerText="שאלה "+(idx+1)+" מתוך "+Q.length;
+document.getElementById("scr").innerText="ציון נוכחי: "+scr;
+document.getElementById("fil").style.width=(((idx+1)/Q.length)*100)+"%";
+const dt=document.getElementById("dtag");dt.innerText=q.d;dt.className="tag "+q.c;
+document.getElementById("stag").innerText="מיומנות: "+q.s;
+document.getElementById("stim").innerHTML=buildVis(q);
+document.getElementById("qtxt").innerText=q.q;
+const ol=document.getElementById("opts");ol.innerHTML="";
+q.o.forEach((t,i)=>{const b=document.createElement("button");b.className="opt";b.innerText=t;b.onclick=()=>pick(i,b);ol.appendChild(b)});
+const fb=document.getElementById("fb");fb.className="fb";fb.innerHTML="";
+document.getElementById("nxt").style.display="none";
+}
+function pick(i,b){
+if(ans)return;ans=true;const q=Q[idx],k=key(q.d);st[k][1]++;
+const bs=document.querySelectorAll(".opt");bs.forEach(x=>x.disabled=true);
+const fb=document.getElementById("fb");
+if(i===q.a){b.classList.add("ok");scr+=10;st[k][0]++;document.getElementById("scr").innerText="ציון נוכחי: "+scr;fb.className="fb show ok";fb.innerHTML="<strong>✔️ תשובה נכונה! (+10 נקודות)</strong><br>"+q.e}
+else{b.classList.add("no");bs[q.a].classList.add("ok");fb.className="fb show no";fb.innerHTML="<strong>❌ לא מדויק.</strong><br>"+q.e}
+const nb=document.getElementById("nxt");nb.innerText=idx===Q.length-1?"לצפייה בציון ובמקורות 🏁":"לשאלה הבאה ⬅️";nb.style.display="inline-block";
+}
+function nextQ(){idx++;if(idx<Q.length)render();else finish()}
+function finish(){
+document.getElementById("qbody").style.display="none";document.getElementById("bar").style.display="none";document.getElementById("sum").style.display="block";
+document.getElementById("fnum").innerText=scr;document.getElementById("ring").style.setProperty("--deg",((scr/100)*360)+"deg");
+document.getElementById("fmsg").innerText=scr>=90?"הישג מרשים! שליטה מצוינת במיומנויות החקר.":scr>=70?"עבודה טובה מאוד! כדאי לחזור על השאלות שבהן טעיתם.":"התחלה טובה! שימו לב לפרטים בגרפים ובטבלאות.";
+const bd=document.getElementById("bd");bd.innerHTML="";
+for(const n in st){const s=st[n],p=s[1]?Math.round((s[0]/s[1])*100):0,d=document.createElement("div");d.className="item";d.innerHTML="<strong>"+n+"</strong><br>"+s[0]+" מתוך "+s[1]+" נכונות ("+p+"%)";bd.appendChild(d)}
+}
+function resetQ(){idx=0;scr=0;st={"מדעי החיים":[0,0],"כימיה":[0,0],"פיזיקה":[0,0]};document.getElementById("sum").style.display="none";document.getElementById("qbody").style.display="block";document.getElementById("bar").style.display="flex";render()}
+render();
+</script>
+</body>
+</html>
